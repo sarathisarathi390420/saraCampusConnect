@@ -1,4 +1,4 @@
-simport bcrypt from 'bcryptjs';
+import bcrypt from 'bcryptjs';
 import { supabase } from './supabase.js';
 
 /**
