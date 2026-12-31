@@ -5,7 +5,8 @@
   "description": "CampusConnect — student work, college events, and hiring",
   "scripts": {
     "dev": "concurrently -n API,WEB -c blue,yellow \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
-    "install:all": "npm install && npm --prefix server install && npm --prefix client install"
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix client run build"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

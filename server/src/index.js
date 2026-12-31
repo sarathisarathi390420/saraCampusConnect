@@ -66,12 +66,18 @@ async function start() {
   if (status.schemaReady) {
     await seedInitialData();
   }
-  app.listen(PORT, () => {
-    console.log(`CampusConnect API running on http://localhost:${PORT}`);
+  if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+      console.log(`CampusConnect API running on http://localhost:${PORT}`);
+    });
+  }
+}
+
+if (!process.env.VERCEL) {
+  start().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
   });
 }
 
-start().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+export default app;
